@@ -18,6 +18,7 @@ Table of Contents
 * [Usage for developers](#usage-for-developers)
     * [Warning: using NDK_ALL](#warning-using-ndk_all)
 * [Modules using NDK](#modules-using-ndk)
+* [Tests](#tests)
 * [TODO](#todo)
 * [License](#license)
 * [Contributing / Feedback](#contributing--feedback)
@@ -183,6 +184,29 @@ The following 3rd-party modules make use of NDK.
 * [ngx_http_array_var_module](https://github.com/openresty/array-var-nginx-module#readme)
 
 If you would like to add your module to this list, please let us know.
+
+[Back to TOC](#table-of-contents)
+
+Tests
+=====
+
+The rewrite compatibility tests require `Test::Nginx::Socket` and an nginx
+binary built with the NDK and its `examples/http/set_var` module:
+
+```bash
+# Run from the nginx source directory.
+./configure --add-module=/path/to/ngx_devel_kit \
+    --add-module=/path/to/ngx_devel_kit/examples/http/set_var
+make
+
+# Run from the NDK source directory.
+TEST_NGINX_BINARY=/path/to/nginx/objs/nginx prove t/rewrite.t
+```
+
+The configuration detects the complex-value end opcode in the nginx script
+header. This supports both original releases and older releases with
+backported script engine fixes, including patched nginx 1.27.1, without
+relying on version numbers.
 
 [Back to TOC](#table-of-contents)
 

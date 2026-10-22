@@ -17,7 +17,7 @@ ndk_http_rewrite_value (ngx_conf_t *cf, ndk_http_rewrite_loc_conf_t *lcf,
     ngx_http_script_compile_t              sc;
     ngx_http_script_value_code_t          *val;
     ngx_http_script_complex_value_code_t  *complex;
-#if (nginx_version >= 1031003)
+#ifdef NDK_HAVE_HTTP_SCRIPT_COMPLEX_VALUE_END_CODE
     ngx_http_script_complex_value_end_code_t  *complex_end;
 #endif
 
@@ -66,7 +66,7 @@ ndk_http_rewrite_value (ngx_conf_t *cf, ndk_http_rewrite_loc_conf_t *lcf,
         return NGX_CONF_ERROR;
     }
 
-#if (nginx_version >= 1031003)
+#ifdef NDK_HAVE_HTTP_SCRIPT_COMPLEX_VALUE_END_CODE
     complex_end = ngx_http_script_add_code(lcf->codes,
                               sizeof(ngx_http_script_complex_value_end_code_t),
                               &complex);

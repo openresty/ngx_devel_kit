@@ -58,6 +58,11 @@ fi
 
 have=NDK . auto/have
 
+# Security fixes may backport this interface without changing nginx_version.
+if grep -F -q 'ngx_http_script_complex_value_end_code_t' src/http/ngx_http_script.h; then
+    have=NDK_HAVE_HTTP_SCRIPT_COMPLEX_VALUE_END_CODE . auto/have
+fi
+
 ##############
 ## INCLUDES ##
 ##############
